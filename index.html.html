@@ -1,0 +1,1443 @@
+<!DOCTYPE html>
+<html lang="de" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Formelsammlung Analysis 1 – B.Sc. Physik (Uni Köln)</title>
+
+  <!-- Google Font: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- KaTeX CSS & JS (jsDelivr CDN) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+
+  <style>
+    /* KaTeX-Feinschliff für mobile Bildschirme & iPad */
+    .katex-display {
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: 0.4rem 0.25rem;
+      margin: 0.6rem 0 !important;
+      border-radius: 0.5rem;
+    }
+
+    /* Aktiver TOC-Link */
+    .toc-link.active {
+      background-color: rgba(37, 99, 235, 0.12);
+      color: #2563eb;
+      font-weight: 600;
+    }
+    .dark .toc-link.active {
+      background-color: rgba(96, 165, 250, 0.16);
+      color: #60a5fa;
+    }
+
+    /* Such-Hervorhebung */
+    mark.search-hl {
+      background-color: #fef08a;
+      color: #1e293b;
+      padding: 0 2px;
+      border-radius: 3px;
+      font-weight: 600;
+    }
+    .dark mark.search-hl {
+      background-color: #ca8a04;
+      color: #ffffff;
+    }
+
+    /* Interaktiver Lernmodus: Formeln & Tabellenspalten verdecken */
+    body.study-mode .katex-display,
+    body.study-mode .study-formula,
+    body.study-mode td.formula-col {
+      position: relative;
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      transition: all 0.18s ease;
+    }
+
+    body.study-mode .katex-display:not(.revealed) {
+      background-color: rgba(148, 163, 184, 0.18);
+      border: 1px dashed rgba(100, 116, 139, 0.55);
+    }
+    body.study-mode .katex-display:not(.revealed) > .katex {
+      filter: blur(8px);
+      opacity: 0.15;
+      pointer-events: none;
+    }
+    body.study-mode .katex-display:not(.revealed)::after {
+      content: "Tippen zum Aufdecken";
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #475569;
+      letter-spacing: 0.02em;
+    }
+    .dark body.study-mode .katex-display:not(.revealed)::after {
+      color: #cbd5e1;
+    }
+
+    body.study-mode .study-formula:not(.revealed) {
+      display: inline-block;
+      background-color: rgba(148, 163, 184, 0.25);
+      border: 1px dashed rgba(100, 116, 139, 0.55);
+      border-radius: 0.35rem;
+      padding: 0 0.3rem;
+    }
+    body.study-mode .study-formula:not(.revealed) .katex {
+      filter: blur(6px);
+      opacity: 0.12;
+      pointer-events: none;
+    }
+
+    body.study-mode td.formula-col:not(.revealed) {
+      background-color: rgba(148, 163, 184, 0.16);
+    }
+    body.study-mode td.formula-col:not(.revealed) > * {
+      filter: blur(7px);
+      opacity: 0.12;
+      pointer-events: none;
+    }
+    body.study-mode td.formula-col:not(.revealed)::after {
+      content: "Tippen";
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: #64748b;
+    }
+    .dark body.study-mode td.formula-col:not(.revealed)::after {
+      color: #94a3b8;
+    }
+
+    body.study-mode .katex-display.revealed,
+    body.study-mode .study-formula.revealed,
+    body.study-mode td.formula-col.revealed {
+      outline: 1px solid rgba(16, 185, 129, 0.45);
+      border-radius: 0.4rem;
+    }
+
+    /* Druck-Stylesheet für sauberen PDF-Export */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #111827 !important;
+        font-size: 10pt !important;
+      }
+      .no-print,
+      .fav-btn {
+        display: none !important;
+      }
+      .main-wrapper {
+        padding-left: 0 !important;
+      }
+      main {
+        padding: 0 !important;
+        max-width: 100% !important;
+      }
+      .chapter-section,
+      .chapter-body,
+      .subsection,
+      .math-card {
+        display: block !important;
+      }
+      .math-card,
+      table,
+      tr {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      h2, h3 {
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+      .print-header {
+        display: block !important;
+      }
+      /* Im Druck immer alle Formeln sichtbar machen */
+      body.study-mode .katex-display > .katex,
+      body.study-mode .study-formula .katex,
+      body.study-mode td.formula-col > * {
+        filter: none !important;
+        opacity: 1 !important;
+      }
+      body.study-mode .katex-display::after,
+      body.study-mode td.formula-col::after {
+        display: none !important;
+      }
+      body.study-mode .katex-display,
+      body.study-mode .study-formula,
+      body.study-mode td.formula-col {
+        background: transparent !important;
+        border: none !important;
+        outline: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased transition-colors duration-200">
+
+  <!-- Mobiler Backdrop für Seitenleiste -->
+  <div id="mobileBackdrop" class="no-print fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-30 hidden lg:hidden" aria-hidden="true"></div>
+
+  <!-- Fixierte Seitenleiste (Inhaltsverzeichnis) -->
+  <aside id="sidebar" class="no-print fixed top-0 left-0 z-40 h-screen w-72 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 transform -translate-x-full lg:translate-x-0 transition-transform duration-200 flex flex-col">
+    <div class="p-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+      <div>
+        <div class="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">Analysis 1 • Uni Köln</div>
+        <div class="text-sm font-semibold text-slate-900 dark:text-white">Inhaltsverzeichnis</div>
+      </div>
+      <button id="closeSidebarBtn" class="lg:hidden p-2 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="Menü schließen">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <nav id="tocNav" class="flex-1 overflow-y-auto p-3 space-y-1 text-sm">
+      <a href="#notation" class="toc-link block px-3 py-1.5 rounded-lg text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">Notationskonventionen</a>
+
+      <div class="pt-1.5">
+        <a href="#kap1" class="toc-link block px-3 py-1.5 rounded-lg font-medium text-slate-900 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800">1. Grundlagen &amp; Anordnung</a>
+        <div class="pl-3 mt-0.5 space-y-0.5 text-xs">
+          <a href="#kap1-1" class="toc-link block px-3 py-1 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">1.1 Induktion &amp; Summen [W1]</a>
+          <a href="#kap1-2" class="toc-link block px-3 py-1 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">1.2 Axiome &amp; Ungleichungen [W2]</a>
+        </div>
+      </div>
+
+      <div class="pt-1">
+        <a href="#kap2" class="toc-link block px-3 py-1.5 rounded-lg font-medium text-slate-900 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800">2. Folgen &amp; Vollständigkeit</a>
+        <div class="pl-3 mt-0.5 space-y-0.5 text-xs">
+          <a href="#kap2-1" class="toc-link block px-3 py-1 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">2.1 Konvergenz &amp; Regeln [W3]</a>
+          <a href="#kap2-2" class="toc-link block px-3 py-1 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">2.2 Cauchy &amp; Bolzano-W. [W3–4]</a>
+        </div>
+      </div>
+
+      <div class="pt-1">
+        <a href="#kap3" class="toc-link block px-3 py-1.5 rounded-lg font-medium text-slate-900 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800">3. Unendliche Reihen</a>
+        <div class="pl-3 mt-0.5 space-y-0.5 text-xs">
+          <a href="#kap3-1" class="toc-link block px-3 py-1 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">3.1 Grundbegriffe &amp; Reihen [W4]</a>
+          <a href="#kap3-2" class="toc-link block px-3 py-1 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">3.2 Konvergenzkriterien [W4–5]</a>
+        </div>
+      </div>
+
+      <div class="pt-1">
+        <a href="#kap4" class="toc-link block px-3 py-1.5 rounded-lg font-medium text-slate-900 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800">4. Punktmengen &amp; Topologie</a>
+        <div class="pl-3 mt-0.5 space-y-0.5 text-xs">
+          <a href="#kap4-1" class="toc-link block px-3 py-1 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">4.1 Supremum &amp; Infimum [W6]</a>
+          <a href="#kap4-2" class="toc-link block px-3 py-1 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">4.2 lim sup &amp; lim inf [W6]</a>
+        </div>
+      </div>
+
+      <div class="pt-1">
+        <a href="#kap5" class="toc-link block px-3 py-1.5 rounded-lg font-medium text-slate-900 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800">5. Funktionen &amp; Stetigkeit</a>
+        <div class="pl-3 mt-0.5 space-y-0.5 text-xs">
+          <a href="#kap5-1" class="toc-link block px-3 py-1 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">5.1 Stetigkeit &amp; Regeln [W7]</a>
+          <a href="#kap5-2" class="toc-link block px-3 py-1 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">5.2 Hauptsätze [W7–8]</a>
+        </div>
+      </div>
+
+      <div class="pt-1">
+        <a href="#kap6" class="toc-link block px-3 py-1.5 rounded-lg font-medium text-slate-900 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800">6. Elementare Funktionen</a>
+        <div class="pl-3 mt-0.5 space-y-0.5 text-xs">
+          <a href="#kap6-1" class="toc-link block px-3 py-1 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">6.1 Exponentialfunktion [W5]</a>
+          <a href="#kap6-2" class="toc-link block px-3 py-1 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">6.2 log, Potenz &amp; Hyperbel [W8]</a>
+          <a href="#kap6-3" class="toc-link block px-3 py-1 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">6.3 Landau-Symbole [W8]</a>
+        </div>
+      </div>
+
+      <div class="pt-1">
+        <a href="#kap7" class="toc-link block px-3 py-1.5 rounded-lg font-medium text-slate-900 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800">7. Komplexe &amp; Trigonometrie</a>
+        <div class="pl-3 mt-0.5 space-y-0.5 text-xs">
+          <a href="#kap7-1" class="toc-link block px-3 py-1 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">7.1 Komplexe exp(z) [W9]</a>
+          <a href="#kap7-2" class="toc-link block px-3 py-1 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">7.2 sin, cos &amp; π [W9]</a>
+          <a href="#kap7-3" class="toc-link block px-3 py-1 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">7.3 tan, Arcus &amp; Polar [W9]</a>
+        </div>
+      </div>
+
+      <div class="pt-1">
+        <a href="#kap8" class="toc-link block px-3 py-1.5 rounded-lg font-medium text-slate-900 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800">8. Differentialrechnung</a>
+        <div class="pl-3 mt-0.5 space-y-0.5 text-xs">
+          <a href="#kap8-1" class="toc-link block px-3 py-1 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">8.1 Differenzierbarkeit [W10]</a>
+          <a href="#kap8-2" class="toc-link block px-3 py-1 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">8.2 Ableitungsregeln [W10]</a>
+          <a href="#kap8-3" class="toc-link block px-3 py-1 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">8.3 Ableitungstabelle [W10]</a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="p-3 border-t border-slate-200 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400">
+      Stand: Woche 10 (15.12.2026)<br />
+      Forster / Lindemann, 13. Aufl.
+    </div>
+  </aside>
+
+  <!-- Hauptbereich -->
+  <div class="main-wrapper lg:pl-72 min-h-screen flex flex-col">
+
+    <!-- Fixierte Kopfzeile -->
+    <header class="no-print sticky top-0 z-20 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 space-y-2.5">
+        <!-- Zeile 1: Titel & Aktionen -->
+        <div class="flex flex-wrap items-center justify-between gap-2.5">
+          <div class="flex items-center gap-2.5">
+            <button id="openSidebarBtn" class="lg:hidden p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="Inhaltsverzeichnis öffnen">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+            </button>
+            <div>
+              <h1 class="text-base sm:text-xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">Formelsammlung Analysis 1</h1>
+              <p class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400">Forster / Lindemann (13. Aufl.) • Vorlesungen 1–19 (Kap. 1–15) • Stand: W10</p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button id="studyModeBtn" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 transition" title="Formeln zum Lernen verdecken">
+              <span>Lernmodus</span>
+            </button>
+            <button id="revealAllBtn" class="hidden px-2.5 py-1.5 text-xs font-semibold rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white transition">Alle aufdecken</button>
+            <button id="expandAllBtn" class="px-2.5 py-1.5 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition">Alle auf</button>
+            <button id="collapseAllBtn" class="px-2.5 py-1.5 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition">Alle zu</button>
+            <button id="themeToggleBtn" class="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition" aria-label="Dark Mode umschalten" title="Hell / Dunkel">
+              <svg class="w-4 h-4 hidden dark:block text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+              <svg class="w-4 h-4 block dark:hidden text-slate-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+            </button>
+            <button id="printBtn" class="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-semibold rounded-lg bg-blue-600 hover:bg-blue-700 text-white shadow-xs transition">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+              <span>PDF</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Zeile 2: Live-Suche mit Trefferzähler -->
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="relative flex-1 min-w-[220px]">
+            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+            <input id="searchInput" type="search" placeholder="Suche (z. B. arcsin, Cauchy, Stetigkeit, Bernoulli) – Taste /" class="w-full pl-9 pr-3 py-1.5 text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+          <span id="searchStats" class="text-xs font-medium text-slate-500 dark:text-slate-400 whitespace-nowrap"></span>
+        </div>
+
+        <!-- Zeile 3: Einzelwochen-Filter W1–W10 + Favoriten -->
+        <div class="flex flex-wrap items-center gap-1" role="group" aria-label="Wochen- und Favoriten-Filter">
+          <button data-filter="all" class="filter-btn px-2.5 py-1 text-xs font-semibold rounded-full bg-blue-600 text-white transition">Alle</button>
+          <button data-filter="1" class="filter-btn px-2 py-1 text-xs font-medium rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">W1</button>
+          <button data-filter="2" class="filter-btn px-2 py-1 text-xs font-medium rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">W2</button>
+          <button data-filter="3" class="filter-btn px-2 py-1 text-xs font-medium rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">W3</button>
+          <button data-filter="4" class="filter-btn px-2 py-1 text-xs font-medium rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">W4</button>
+          <button data-filter="5" class="filter-btn px-2 py-1 text-xs font-medium rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">W5</button>
+          <button data-filter="6" class="filter-btn px-2 py-1 text-xs font-medium rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">W6</button>
+          <button data-filter="7" class="filter-btn px-2 py-1 text-xs font-medium rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">W7</button>
+          <button data-filter="8" class="filter-btn px-2 py-1 text-xs font-medium rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">W8</button>
+          <button data-filter="9" class="filter-btn px-2 py-1 text-xs font-medium rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">W9</button>
+          <button data-filter="10" class="filter-btn px-2 py-1 text-xs font-medium rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">W10</button>
+          <button id="favFilterBtn" data-filter="fav" class="filter-btn ml-1 px-2.5 py-1 text-xs font-semibold rounded-full bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-300 hover:bg-amber-200 dark:hover:bg-amber-900/60 transition">★ Favoriten (<span id="favCount">0</span>)</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hauptinhalt -->
+    <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-7 space-y-8">
+
+      <!-- Druck-Titelblock -->
+      <div class="print-header hidden border-b-2 border-slate-800 pb-3 mb-5">
+        <h1 class="text-2xl font-bold">Formelsammlung Analysis 1</h1>
+        <p class="text-sm text-slate-600">1. Fachsemester, B.Sc. Physik – Universität zu Köln</p>
+        <p class="text-xs text-slate-500 mt-1">Primärquelle: Otto Forster &amp; Florian Lindemann, Analysis 1 (13. Auflage, Springer Spektrum 2023) • Stand: Woche 10 (Kap. 1–15, 15.12.2026)</p>
+      </div>
+
+      <!-- Notationskonventionen & Farblegende -->
+      <section id="notation" class="scroll-mt-40 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-xs">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <h2 class="text-lg font-bold text-slate-900 dark:text-white">Notationskonventionen &amp; Farblegende</h2>
+          <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Forster/Lindemann, Symbolverzeichnis S. 451</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
+          <div class="space-y-1">
+            <p>$\mathbb{N} := \{0, 1, 2, 3, \dots\}$ <span class="text-slate-500 dark:text-slate-400">(einschließlich $0$)</span>, $\quad \mathbb{Z} := \{0, \pm 1, \pm 2, \dots\}$</p>
+            <p>$\mathbb{R}^\times := \mathbb{R} \setminus \{0\}$, $\quad \mathbb{R}_+ := \{x \in \mathbb{R} \mid x \ge 0\}$, $\quad \mathbb{R}_+^\times := \{x \in \mathbb{R} \mid x > 0\}$</p>
+          </div>
+          <div class="space-y-1">
+            <p><strong>Intervalle:</strong> offen $\mathopen]a, b\mathclose[$, abgeschlossen $[a, b]$, halboffen $[a, b\mathclose[$, $\mathopen]a, b]$</p>
+            <p><strong>Natürlicher Logarithmus:</strong> $\log x$ <span class="text-slate-500 dark:text-slate-400">(nicht $\ln x$)</span></p>
+          </div>
+        </div>
+        <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap gap-2 text-xs font-medium">
+          <span class="px-2.5 py-1 rounded-md bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800">Definition (Lehrbuch)</span>
+          <span class="px-2.5 py-1 rounded-md bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800">Satz / Theorem / Axiom</span>
+          <span class="px-2.5 py-1 rounded-md bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">Ergänzende Erläuterung &amp; Beispiel</span>
+          <span class="px-2.5 py-1 rounded-md bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800">Klausurfalle / Hinweis</span>
+          <span class="px-2.5 py-1 rounded-md bg-cyan-50 dark:bg-cyan-950/60 text-cyan-800 dark:text-cyan-300 border border-cyan-200 dark:border-cyan-800">Physik-Bezug</span>
+        </div>
+      </section>
+
+      <!-- Leere Suche / Favoriten Hinweis -->
+      <div id="emptyNotice" class="hidden text-center py-12 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800">
+        <p id="emptyNoticeText" class="text-slate-500 dark:text-slate-400 font-medium">Keine passenden Einträge gefunden.</p>
+      </div>
+
+      <!-- =================================================================== -->
+      <!-- KAPITEL 1 -->
+      <!-- =================================================================== -->
+      <section id="kap1" class="chapter-section scroll-mt-40 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs overflow-hidden" data-chapter-id="kap1">
+        <button class="chapter-toggle w-full px-5 sm:px-6 py-4 flex items-center justify-between text-left bg-slate-50/70 dark:bg-slate-800/40 hover:bg-slate-100/80 dark:hover:bg-slate-800/70 transition border-b border-slate-200 dark:border-slate-800">
+          <div>
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">1. Grundlagen: Induktion, Summen, Körper &amp; Anordnung</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Lehrbuch: Kap. 1–3, S. 1–52 • Wochen 1–2</p>
+          </div>
+          <svg class="chapter-chevron w-5 h-5 text-slate-400 transition-transform duration-200 rotate-180 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+        </button>
+
+        <div class="chapter-body p-5 sm:p-6 space-y-6">
+          <!-- 1.1 -->
+          <div id="kap1-1" class="subsection scroll-mt-40 space-y-3.5">
+            <h3 class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+              <span>1.1 Vollständige Induktion und Summenformeln</span>
+              <span class="px-2 py-0.5 text-[11px] font-semibold rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">W1</span>
+            </h3>
+
+            <div class="math-card relative rounded-xl border-l-4 border-blue-500 bg-blue-50/50 dark:bg-blue-950/25 p-4 text-sm" data-id="c1-induktion" data-weeks="1">
+              <div class="text-xs font-bold uppercase tracking-wider text-blue-700 dark:text-blue-400 mb-1 pr-8">Beweisprinzip • Vollständige Induktion (Kap. 1, S. 1–2)</div>
+              <p>Um eine Aussage $A(n)$ für alle $n \in \mathbb{N}$ mit $n \ge n_0$ zu beweisen, zeigt man:</p>
+              <ol class="list-decimal list-inside mt-1 space-y-1">
+                <li><strong>Induktionsanfang (IA):</strong> $A(n_0)$ ist wahr.</li>
+                <li><strong>Induktionsschritt (IS):</strong> Für jedes $n \ge n_0$ gilt $A(n) \implies A(n+1)$ (Induktionsvoraussetzung IV $\implies$ Induktionsbehauptung IB).</li>
+              </ol>
+            </div>
+
+            <div class="math-card relative rounded-xl border-l-4 border-indigo-500 bg-indigo-50/50 dark:bg-indigo-950/25 p-4 text-sm space-y-2.5" data-id="c1-summen" data-weeks="1">
+              <div class="text-xs font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-400 pr-8">Sätze 1.1–1.8 • Summen- &amp; Kombinatorikformeln (Kap. 1, S. 2–17)</div>
+              <p><strong>Arithmetische Summenformel (Satz 1.1, S. 2) &amp; Ungerade Zahlen (Satz 1.2, S. 4):</strong></p>
+              $$\sum_{k=1}^{n} k = \frac{n(n+1)}{2}, \qquad \sum_{k=1}^{n} (2k - 1) = n^2 \qquad (n \in \mathbb{N})$$
+              <p><strong>Fakultät (S. 11), Binomialkoeffizient &amp; Pascalsche Regel (Hilfssatz 1.5, S. 12–15):</strong></p>
+              $$n! := \prod_{k=1}^{n} k \;\;(0! := 1), \qquad \binom{n}{k} = \frac{n!}{k!(n-k)!}, \qquad \binom{n}{k} + \binom{n}{k-1} = \binom{n+1}{k}$$
+              <p><strong>Binomischer Lehrsatz (Satz 1.7, S. 15) &amp; Folgerungen (1.5, S. 16):</strong></p>
+              $$(x+y)^n = \sum_{k=0}^{n} \binom{n}{k} x^{n-k} y^k, \qquad \sum_{k=0}^{n} \binom{n}{k} = 2^n, \qquad \sum_{k=0}^{n} (-1)^k \binom{n}{k} = 0 \;\;(n \ge 1)$$
+              <p><strong>Geometrische Summenformel (Satz 1.8, S. 17):</strong> Für alle $x \in \mathbb{R}$ mit $x \neq 1$ und $n \in \mathbb{N}$:</p>
+              $$\sum_{k=0}^{n} x^k = \frac{1 - x^{n+1}}{1 - x}$$
+            </div>
+
+            <div class="math-card relative rounded-xl border-l-4 border-emerald-500 bg-emerald-50/50 dark:bg-emerald-950/25 p-4 text-sm" data-id="c1-bsp-geom" data-weeks="1">
+              <div class="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400 mb-1 pr-8">Ergänzende Erläuterung • Beispiel Geometrische Summe</div>
+              <p>Für $x = \frac{1}{2}$ und $n = 3$ ergibt sich:</p>
+              $$\sum_{k=0}^{3} \left(\frac{1}{2}\right)^k = 1 + \frac{1}{2} + \frac{1}{4} + \frac{1}{8} = \frac{1 - \left(\frac{1}{2}\right)^4}{1 - \frac{1}{2}} = \frac{\frac{15}{16}}{\frac{1}{2}} = \frac{15}{8}$$
+            </div>
+
+            <div class="math-card relative rounded-xl border-l-4 border-amber-500 bg-amber-50/60 dark:bg-amber-950/25 p-4 text-sm" data-id="c1-falle-geom" data-weeks="1">
+              <div class="text-xs font-bold uppercase tracking-wider text-amber-800 dark:text-amber-400 mb-1 pr-8">Klausurfalle • Geometrische Summenformel</div>
+              <p>Voraussetzung $x \neq 1$ stets beachten (sonst Division durch $0$). Zudem startet die Summe bei $k = 0$ – beginnt sie bei $k = 1$, muss $x^0 = 1$ subtrahiert werden.</p>
+            </div>
+          </div>
+
+          <!-- 1.2 -->
+          <div id="kap1-2" class="subsection scroll-mt-40 space-y-3.5 pt-2 border-t border-slate-100 dark:border-slate-800">
+            <h3 class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+              <span>1.2 Körper- und Anordnungsaxiome, Betrag &amp; Ungleichungen</span>
+              <span class="px-2 py-0.5 text-[11px] font-semibold rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">W2</span>
+            </h3>
+
+            <div class="math-card relative rounded-xl border-l-4 border-indigo-500 bg-indigo-50/50 dark:bg-indigo-950/25 p-4 text-sm space-y-2" data-id="c1-axiome" data-weeks="2">
+              <div class="text-xs font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-400 pr-8">Axiome • Körper, Anordnung &amp; Archimedes (Kap. 2–3, S. 27–48)</div>
+              <p><strong>Körperaxiome (Kap. 2):</strong> $(\mathbb{R}, +, \cdot)$ erfüllt Assoziativität, Kommutativität, Existenz neutraler ($0, 1 \neq 0$) und inverser Elemente ($-x$, $x^{-1}$ für $x \neq 0$) sowie das Distributivgesetz.</p>
+              <p><strong>Anordnungsaxiome (O.1–O.3, S. 39):</strong> (O.1) Trichotomie: genau eine von $x > 0$, $x = 0$, $-x > 0$ gilt. (O.2/O.3) $x, y > 0 \implies x+y > 0$ und $xy > 0$.</p>
+              <p><strong>Archimedisches Axiom (S. 47) &amp; Folgerung (3.16, S. 48):</strong> $\forall x, y > 0 \;\exists n \in \mathbb{N}: nx > y$. Insbesondere: $\forall \varepsilon > 0 \;\exists n \in \mathbb{N} \setminus \{0\}: \frac{1}{n} < \varepsilon$.</p>
+            </div>
+
+            <div class="math-card relative rounded-xl border-l-4 border-indigo-500 bg-indigo-50/50 dark:bg-indigo-950/25 p-4 text-sm space-y-2" data-id="c1-ungleichungen" data-weeks="2">
+              <div class="text-xs font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-400 pr-8">Betrag, Bernoulli (Satz 3.2) &amp; Potenzwachstum (Satz 3.3, S. 45–49)</div>
+              <p><strong>Dreiecksungleichung &amp; umgekehrte Dreiecksungleichung:</strong></p>
+              $$|x + y| \le |x| + |y|, \qquad \big||x| - |y|\big| \le |x - y|$$
+              <p><strong>Bernoullische Ungleichung (Satz 3.2, S. 49):</strong> Für alle $x \ge -1$ und $n \in \mathbb{N}$ gilt</p>
+              $$(1 + x)^n \ge 1 + nx$$
+              <p><strong>Wachstum von Potenzen (Satz 3.3, S. 49):</strong> Für $b > 1$ gilt $\forall K \in \mathbb{R}\;\exists n: b^n > K$; für $0 < b < 1$ gilt $\forall \varepsilon > 0\;\exists n: b^n < \varepsilon$.</p>
+            </div>
+
+            <div class="math-card relative rounded-xl border-l-4 border-amber-500 bg-amber-50/60 dark:bg-amber-950/25 p-4 text-sm" data-id="c1-falle-bernoulli" data-weeks="2">
+              <div class="text-xs font-bold uppercase tracking-wider text-amber-800 dark:text-amber-400 mb-1 pr-8">Klausurfalle &amp; Beispiel • Bernoullische Ungleichung</div>
+              <p><strong>Voraussetzung $x \ge -1$ immer prüfen!</strong> Beispiel: Für $x = 1 \ge -1$ folgt $2^n = (1+1)^n \ge 1 + n$.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- KAPITEL 2 -->
+      <!-- =================================================================== -->
+      <section id="kap2" class="chapter-section scroll-mt-40 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs overflow-hidden" data-chapter-id="kap2">
+        <button class="chapter-toggle w-full px-5 sm:px-6 py-4 flex items-center justify-between text-left bg-slate-50/70 dark:bg-slate-800/40 hover:bg-slate-100/80 dark:hover:bg-slate-800/70 transition border-b border-slate-200 dark:border-slate-800">
+          <div>
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">2. Folgen, Grenzwerte &amp; Vollständigkeit von $\mathbb{R}$</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Lehrbuch: Kap. 4–6, S. 53–98 • Wochen 3–4</p>
+          </div>
+          <svg class="chapter-chevron w-5 h-5 text-slate-400 transition-transform duration-200 rotate-180 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+        </button>
+
+        <div class="chapter-body p-5 sm:p-6 space-y-6">
+          <!-- 2.1 -->
+          <div id="kap2-1" class="subsection scroll-mt-40 space-y-3.5">
+            <h3 class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+              <span>2.1 Konvergenz &amp; Grenzwertrechenregeln</span>
+              <span class="px-2 py-0.5 text-[11px] font-semibold rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">W3</span>
+            </h3>
+
+            <div class="math-card relative rounded-xl border-l-4 border-blue-500 bg-blue-50/50 dark:bg-blue-950/25 p-4 text-sm" data-id="c2-konvergenz" data-weeks="3">
+              <div class="text-xs font-bold uppercase tracking-wider text-blue-700 dark:text-blue-400 mb-1 pr-8">Definition • Folgenkonvergenz (Kap. 4, S. 54–55)</div>
+              <p>Eine Folge $(a_n)$ konvergiert gegen $a \in \mathbb{R}$ ($\lim_{n\to\infty} a_n = a$), falls:</p>
+              $$\forall \varepsilon > 0 \;\exists N \in \mathbb{N} \;\forall n \ge N: \quad |a_n - a| < \varepsilon$$
+              <p class="mt-1">Nicht konvergente Folgen heißen <em>divergent</em>; bei $a = 0$ spricht man von einer <em>Nullfolge</em>.</p>
+            </div>
+
+            <div class="math-card relative rounded-xl border-l-4 border-indigo-500 bg-indigo-50/50 dark:bg-indigo-950/25 p-4 text-sm space-y-2" data-id="c2-regeln" data-weeks="3">
+              <div class="text-xs font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-400 pr-8">Sätze 4.1–4.5 • Beschränktheit, Rechenregeln &amp; Monotonie (S. 57–62)</div>
+              <p><strong>Satz 4.1:</strong> Jede konvergente Folge ist beschränkt. <em>(Umkehrung falsch: $a_n = (-1)^n$.)</em></p>
+              <p><strong>Grenzwertrechenregeln (Sätze 4.2–4.4):</strong> Für $\lim a_n = a$, $\lim b_n = b$ gilt:</p>
+              $$\lim_{n\to\infty}(\lambda a_n + \mu b_n) = \lambda a + \mu b, \qquad \lim_{n\to\infty}(a_n b_n) = ab, \qquad \lim_{n\to\infty}\frac{a_n}{b_n} = \frac{a}{b} \;\;(b \neq 0)$$
+              <p><strong>Monotonie des Grenzwerts (Corollar 4.5a):</strong> $A \le a_n \le B \implies A \le \lim_{n\to\infty} a_n \le B$.</p>
+            </div>
+
+            <div class="math-card relative rounded-xl border-l-4 border-amber-500 bg-amber-50/60 dark:bg-amber-950/25 p-4 text-sm" data-id="c2-falle-monotonie" data-weeks="3">
+              <div class="text-xs font-bold uppercase tracking-wider text-amber-800 dark:text-amber-400 mb-1 pr-8">Klausurfalle • Strikte Ungleichungen im Limes</div>
+              <p>Aus $a_n > 0$ für alle $n$ folgt im Limes nur $\lim_{n\to\infty} a_n \ge 0$ (Gegenbeispiel: $a_n = \frac{1}{n} > 0$, aber $\lim \frac{1}{n} = 0$).</p>
+            </div>
+
+            <div class="math-card relative rounded-xl border-l-4 border-emerald-500 bg-emerald-50/50 dark:bg-emerald-950/25 p-4 text-sm space-y-1.5" data-id="c2-stdgrenzwerte" data-weeks="3">
+              <div class="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400 pr-8">Ergänzende Erläuterung • Standardgrenzwerte &amp; Beispiel</div>
+              $$\lim_{n\to\infty}\frac{1}{n} = 0, \qquad \lim_{n\to\infty} q^n = 0 \;(|q| < 1), \qquad \lim_{n\to\infty}\sqrt[n]{a} = 1 \;(a > 0), \qquad \lim_{n\to\infty}\sqrt[n]{n} = 1$$
+              <p><strong>Beispiel:</strong> $\displaystyle \lim_{n\to\infty}\frac{3n^2 + 2n}{5n^2 - 1} = \lim_{n\to\infty}\frac{3 + \frac{2}{n}}{5 - \frac{1}{n^2}} = \frac{3}{5}$.</p>
+            </div>
+          </div>
+
+          <!-- 2.2 -->
+          <div id="kap2-2" class="subsection scroll-mt-40 space-y-3.5 pt-2 border-t border-slate-100 dark:border-slate-800">
+            <h3 class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+              <span>2.2 Cauchy-Folgen, Vollständigkeit, Bolzano-Weierstraß &amp; Monotoniekriterium</span>
+              <span class="px-2 py-0.5 text-[11px] font-semibold rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">W3–W4</span>
+            </h3>
+
+            <div class="math-card relative rounded-xl border-l-4 border-blue-500 bg-blue-50/50 dark:bg-blue-950/25 p-4 text-sm" data-id="c2-cauchy" data-weeks="3,4">
+              <div class="text-xs font-bold uppercase tracking-wider text-blue-700 dark:text-blue-400 mb-1 pr-8">Definition • Cauchy-Folge (Kap. 5, S. 71)</div>
+              $$\forall \varepsilon > 0 \;\exists N \in \mathbb{N} \;\forall n, m \ge N: \quad |a_n - a_m| < \varepsilon$$
+            </div>
+
+            <div class="math-card relative rounded-xl border-l-4 border-indigo-500 bg-indigo-50/50 dark:bg-indigo-950/25 p-4 text-sm space-y-1.5" data-id="c2-vollst" data-weeks="3,4">
+              <div class="text-xs font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-400 pr-8">Sätze 5.1–5.7 • Vollständigkeit, Bolzano-Weierstraß &amp; Monotonie (S. 71–81)</div>
+              <p><strong>Vollständigkeitsaxiom (S. 71–72):</strong> In $\mathbb{R}$ konvergiert jede Cauchy-Folge (äquivalent zum Intervallschachtelungsprinzip, Sätze 5.2–5.3).</p>
+              <p><strong>Satz 5.6 (Bolzano-Weierstraß, S. 79):</strong> Jede beschränkte Folge in $\mathbb{R}$ besitzt mindestens eine konvergente Teilfolge.</p>
+              <p><strong>Satz 5.7 (Monotoniekriterium, S. 81):</strong> Jede beschränkte monotone Folge in $\mathbb{R}$ konvergiert.</p>
+            </div>
+
+            <div class="math-card relative rounded-xl border-l-4 border-emerald-500 bg-emerald-50/50 dark:bg-emerald-950/25 p-4 text-sm" data-id="c2-rekursiv" data-weeks="4">
+              <div class="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400 mb-1 pr-8">Ergänzende Erläuterung • 4-Schritte-Rezept für rekursive Folgen (Kap. 6)</div>
+              <ol class="list-decimal list-inside space-y-1">
+                <li>Beschränktheit per Induktion zeigen.</li>
+                <li>Monotonie nachweisen ($a_{n+1} - a_n \ge 0$ bzw. $\le 0$).</li>
+                <li>Konvergenz mit Satz 5.7 folgern.</li>
+                <li>Grenzwert $a$ durch Grenzübergang in der Rekursionsgleichung berechnen (z. B. Babylonisches Wurzelziehen $x_{n+1} = \frac{1}{2}(x_n + \frac{c}{x_n})$).</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- KAPITEL 3 -->
+      <!-- =================================================================== -->
+      <section id="kap3" class="chapter-section scroll-mt-40 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs overflow-hidden" data-chapter-id="kap3">
+        <button class="chapter-toggle w-full px-5 sm:px-6 py-4 flex items-center justify-between text-left bg-slate-50/70 dark:bg-slate-800/40 hover:bg-slate-100/80 dark:hover:bg-slate-800/70 transition border-b border-slate-200 dark:border-slate-800">
+          <div>
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">3. Unendliche Reihen &amp; Konvergenzkriterien</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Lehrbuch: Kap. 4 (S. 63–65), Kap. 7–8 (S. 99–124) • Wochen 4–5</p>
+          </div>
+          <svg class="chapter-chevron w-5 h-5 text-slate-400 transition-transform duration-200 rotate-180 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+        </button>
+
+        <div class="chapter-body p-5 sm:p-6 space-y-6">
+          <!-- 3.1 -->
+          <div id="kap3-1" class="subsection scroll-mt-40 space-y-3.5">
+            <h3 class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+              <span>3.1 Grundbegriffe &amp; Standardreihen</span>
+              <span class="px-2 py-0.5 text-[11px] font-semibold rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">W4</span>
+            </h3>
+
+            <div class="math-card relative rounded-xl border-l-4 border-blue-500 bg-blue-50/50 dark:bg-blue-950/25 p-4 text-sm space-y-2" data-id="c3-grundbegriffe" data-weeks="4">
+              <div class="text-xs font-bold uppercase tracking-wider text-blue-700 dark:text-blue-400 pr-8">Definition &amp; Standardreihen • Kap. 4 (S. 63–65) &amp; Kap. 7</div>
+              <p><strong>Partialsumme:</strong> $s_m := \sum_{n=0}^{m} a_n$. Die Reihe $\sum_{n=0}^{\infty} a_n$ konvergiert gegen $s$, falls $\lim_{m\to\infty} s_m = s$; sie heißt <strong>absolut konvergent</strong>, falls $\sum_{n=0}^{\infty} |a_n| < \infty$.</p>
+              <p><strong>Nullfolgenkriterium (notwendig, nicht hinreichend!):</strong> $\sum a_n$ konvergent $\implies \lim_{n\to\infty} a_n = 0$. Gegenbeispiel: harmonische Reihe $\sum_{n=1}^{\infty} \frac{1}{n}$ divergiert.</p>
+              $$\sum_{n=0}^{\infty} x^n = \frac{1}{1 - x} \;\;(|x| < 1), \qquad \sum_{n=1}^{\infty} \frac{1}{n^k} < \infty \;\;(k \ge 2), \qquad \sum_{n=1}^{\infty} \frac{(-1)^{n-1}}{n} \text{ konv. (nicht abs.)}$$
+            </div>
+          </div>
+
+          <!-- 3.2 -->
+          <div id="kap3-2" class="subsection scroll-mt-40 space-y-3.5 pt-2 border-t border-slate-100 dark:border-slate-800">
+            <h3 class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+              <span>3.2 Übersichtstabelle der Konvergenzkriterien</span>
+              <span class="px-2 py-0.5 text-[11px] font-semibold rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">W4–W5</span>
+            </h3>
+
+            <div class="math-card relative rounded-xl border border-slate-200 dark:border-slate-700 overflow-hidden" data-id="c3-kriterien-tabelle" data-weeks="4,5">
+              <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-800 text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-200 pr-10">Konvergenzkriterien für Reihen (Kap. 7–8)</div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-sm text-left border-collapse">
+                  <thead class="bg-slate-50 dark:bg-slate-800/60 text-xs uppercase text-slate-600 dark:text-slate-300 border-b border-slate-200 dark:border-slate-700">
+                    <tr>
+                      <th class="p-3 font-semibold">Kriterium</th>
+                      <th class="p-3 font-semibold">Voraussetzung / Bedingung</th>
+                      <th class="p-3 font-semibold">Aussage</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+                    <tr>
+                      <td class="p-3 font-medium">Cauchy-Kriterium<br /><span class="text-xs text-slate-500">Satz 7.1, S. 99</span></td>
+                      <td class="p-3 formula-col"><span>$\forall \varepsilon > 0\;\exists N\;\forall n \ge m \ge N:\; \left|\sum_{k=m}^{n} a_k\right| < \varepsilon$</span></td>
+                      <td class="p-3 formula-col"><span>Notwendig &amp; hinreichend</span></td>
+                    </tr>
+                    <tr>
+                      <td class="p-3 font-medium">Leibniz-Kriterium<br /><span class="text-xs text-slate-500">Satz 7.4, S. 102</span></td>
+                      <td class="p-3 formula-col"><span>$(a_n)$ monoton fallende Nullfolge, $a_n \ge 0$</span></td>
+                      <td class="p-3 formula-col"><span>$\sum (-1)^n a_n$ konvergiert</span></td>
+                    </tr>
+                    <tr>
+                      <td class="p-3 font-medium">Absolute Konvergenz<br /><span class="text-xs text-slate-500">Satz 7.5, S. 104</span></td>
+                      <td class="p-3 formula-col"><span>$\sum |a_n| < \infty$</span></td>
+                      <td class="p-3 formula-col"><span>$\sum a_n$ konvergiert</span></td>
+                    </tr>
+                    <tr>
+                      <td class="p-3 font-medium">Majoranten / Minoranten<br /><span class="text-xs text-slate-500">Satz 7.6, S. 105</span></td>
+                      <td class="p-3 formula-col"><span>$|a_n| \le b_n$ und $\sum b_n$ konv. (bzw. $a_n \ge b_n \ge 0$, $\sum b_n$ div.)</span></td>
+                      <td class="p-3 formula-col"><span>$\sum a_n$ abs. konv. (bzw. div.)</span></td>
+                    </tr>
+                    <tr>
+                      <td class="p-3 font-medium">Quotientenkriterium<br /><span class="text-xs text-slate-500">Satz 7.7, S. 107</span></td>
+                      <td class="p-3 formula-col"><span>$a_n \neq 0$ ab $n_0$, $\exists \vartheta \in \mathopen]0, 1\mathclose[:\; \left|\frac{a_{n+1}}{a_n}\right| \le \vartheta$</span></td>
+                      <td class="p-3 formula-col"><span>$\sum a_n$ absolut konvergent</span></td>
+                    </tr>
+                    <tr>
+                      <td class="p-3 font-medium">Wurzelkriterium<br /><span class="text-xs text-slate-500">Aufg. 7.5, S. 113</span></td>
+                      <td class="p-3 formula-col"><span>$\exists \vartheta \in \mathopen]0, 1\mathclose[:\; \sqrt[n]{|a_n|} \le \vartheta$ für $n \ge n_0$</span></td>
+                      <td class="p-3 formula-col"><span>$\sum a_n$ absolut konvergent</span></td>
+                    </tr>
+                    <tr>
+                      <td class="p-3 font-medium">Cauchy-Produkt<br /><span class="text-xs text-slate-500">Satz 8.3, S. 119</span></td>
+                      <td class="p-3 formula-col"><span>$\sum a_n, \sum b_n$ beide <strong>absolut</strong> konv.; $c_n := \sum_{k=0}^{n} a_k b_{n-k}$</span></td>
+                      <td class="p-3 formula-col"><span>$\left(\sum a_n\right)\left(\sum b_n\right) = \sum c_n$ (abs. konv.)</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="math-card relative rounded-xl border-l-4 border-amber-500 bg-amber-50/60 dark:bg-amber-950/25 p-4 text-sm" data-id="c3-falle-quot" data-weeks="4,5">
+              <div class="text-xs font-bold uppercase tracking-wider text-amber-800 dark:text-amber-400 mb-1 pr-8">Klausurfalle • Quotientenkriterium</div>
+              <p>$\left|\frac{a_{n+1}}{a_n}\right| < 1$ allein reicht <strong>nicht</strong> aus (bei $\sum \frac{1}{n}$ ist $\frac{n}{n+1} < 1$, aber $\lim = 1$). Es muss eine feste Schranke $\vartheta < 1$ existieren!</p>
+            </div>
+
+            <div class="math-card relative rounded-xl border-l-4 border-emerald-500 bg-emerald-50/50 dark:bg-emerald-950/25 p-4 text-sm" data-id="c3-bsp-exp" data-weeks="5">
+              <div class="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400 mb-1 pr-8">Ergänzende Erläuterung • Beispiel Quotientenkriterium (Satz 8.1)</div>
+              <p>Für $\sum_{n=0}^{\infty} \frac{x^n}{n!}$ ($x \neq 0$) gilt $\left|\frac{a_{n+1}}{a_n}\right| = \frac{|x|}{n+1} \le \frac{1}{2}$ für alle $n \ge 2|x|$. Mit $\vartheta = \frac{1}{2} < 1$ folgt absolute Konvergenz für jedes $x \in \mathbb{R}$.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- KAPITEL 4 -->
+      <!-- =================================================================== -->
+      <section id="kap4" class="chapter-section scroll-mt-40 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs overflow-hidden" data-chapter-id="kap4">
+        <button class="chapter-toggle w-full px-5 sm:px-6 py-4 flex items-center justify-between text-left bg-slate-50/70 dark:bg-slate-800/40 hover:bg-slate-100/80 dark:hover:bg-slate-800/70 transition border-b border-slate-200 dark:border-slate-800">
+          <div>
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">4. Punktmengen, Supremum, Infimum &amp; Topologie von $\mathbb{R}$</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Lehrbuch: Kap. 9, S. 125–144 • Woche 6</p>
+          </div>
+          <svg class="chapter-chevron w-5 h-5 text-slate-400 transition-transform duration-200 rotate-180 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+        </button>
+
+        <div class="chapter-body p-5 sm:p-6 space-y-6">
+          <div id="kap4-1" class="subsection scroll-mt-40 space-y-3.5">
+            <h3 class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+              <span>4.1 Abzählbarkeit, Supremum &amp; Infimum</span>
+              <span class="px-2 py-0.5 text-[11px] font-semibold rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">W6</span>
+            </h3>
+
+            <div class="math-card relative rounded-xl border-l-4 border-indigo-500 bg-indigo-50/50 dark:bg-indigo-950/25 p-4 text-sm space-y-2" data-id="c4-supinf" data-weeks="6">
+              <div class="text-xs font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-400 pr-8">Abzählbarkeit &amp; Satz 9.3 • Kap. 9, S. 129–135</div>
+              <p><strong>Abzählbarkeit:</strong> $\mathbb{N}, \mathbb{Z}, \mathbb{Q}$ sind abzählbar; $\mathbb{R}$ ist überabzählbar (Cantorsches Diagonalverfahren, S. 132).</p>
+              <p><strong>Supremum &amp; Infimum:</strong> $\sup(A)$ ist die kleinste obere Schranke, $\inf(A)$ die größte untere Schranke von $A \subset \mathbb{R}$. Liegt $\sup(A) \in A$ (bzw. $\inf(A) \in A$), heißt es $\max(A)$ (bzw. $\min(A)$).</p>
+              <p><strong>Satz 9.3 (Existenz, S. 135):</strong> Jede nichtleere, nach oben (bzw. unten) beschränkte Teilmenge $A \subset \mathbb{R}$ besitzt ein Supremum (bzw. Infimum) in $\mathbb{R}$.</p>
+            </div>
+          </div>
+
+          <div id="kap4-2" class="subsection scroll-mt-40 space-y-3.5 pt-2 border-t border-slate-100 dark:border-slate-800">
+            <h3 class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+              <span>4.2 Limes superior &amp; Limes inferior</span>
+              <span class="px-2 py-0.5 text-[11px] font-semibold rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">W6</span>
+            </h3>
+
+            <div class="math-card relative rounded-xl border-l-4 border-blue-500 bg-blue-50/50 dark:bg-blue-950/25 p-4 text-sm" data-id="c4-limsup" data-weeks="6">
+              <div class="text-xs font-bold uppercase tracking-wider text-blue-700 dark:text-blue-400 mb-1 pr-8">Definition • $\limsup$ &amp; $\liminf$ (Kap. 9, S. 138, Aufg. 9.6–9.7)</div>
+              <p>Für eine beschränkte Folge $(a_n)$ mit der Menge ihrer Häufungspunkte $H$ gilt:</p>
+              $$\limsup_{n\to\infty} a_n = \sup(H), \qquad \liminf_{n\to\infty} a_n = \inf(H)$$
+              <p>Eine beschränkte Folge konvergiert genau dann, wenn <span class="study-formula">$\liminf_{n\to\infty} a_n = \limsup_{n\to\infty} a_n$</span>.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- KAPITEL 5 -->
+      <!-- =================================================================== -->
+      <section id="kap5" class="chapter-section scroll-mt-40 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs overflow-hidden" data-chapter-id="kap5">
+        <button class="chapter-toggle w-full px-5 sm:px-6 py-4 flex items-center justify-between text-left bg-slate-50/70 dark:bg-slate-800/40 hover:bg-slate-100/80 dark:hover:bg-slate-800/70 transition border-b border-slate-200 dark:border-slate-800">
+          <div>
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">5. Funktionen &amp; Stetigkeit</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Lehrbuch: Kap. 10–11, S. 145–172 • Wochen 7–8</p>
+          </div>
+          <svg class="chapter-chevron w-5 h-5 text-slate-400 transition-transform duration-200 rotate-180 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+        </button>
+
+        <div class="chapter-body p-5 sm:p-6 space-y-6">
+          <div id="kap5-1" class="subsection scroll-mt-40 space-y-3.5">
+            <h3 class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+              <span>5.1 Stetigkeit &amp; Rechenregeln</span>
+              <span class="px-2 py-0.5 text-[11px] font-semibold rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">W7</span>
+            </h3>
+
+            <div class="math-card relative rounded-xl border-l-4 border-blue-500 bg-blue-50/50 dark:bg-blue-950/25 p-4 text-sm space-y-2" data-id="c5-stetigkeit" data-weeks="7">
+              <div class="text-xs font-bold uppercase tracking-wider text-blue-700 dark:text-blue-400 pr-8">Definition &amp; Satz 11.3 • Folgen- und $\varepsilon$-$\delta$-Stetigkeit (S. 153, 165)</div>
+              <p><strong>Folgenstetigkeit:</strong> $f \colon D \to \mathbb{R}$ heißt stetig in $p \in D$, falls für jede Folge $(x_n)$ in $D$ mit $x_n \to p$ gilt $f(x_n) \to f(p)$.</p>
+              <p><strong>$\varepsilon$-$\delta$-Kriterium (Satz 11.3):</strong> Äquivalent gilt</p>
+              $$\forall \varepsilon > 0 \;\exists \delta > 0 \;\forall x \in D: \quad |x - p| < \delta \implies |f(x) - f(p)| < \varepsilon$$
+              <p><strong>Vererbung:</strong> Summe, Produkt, Quotient (Nenner $\neq 0$) und Komposition stetiger Funktionen sind stetig.</p>
+            </div>
+          </div>
+
+          <div id="kap5-2" class="subsection scroll-mt-40 space-y-3.5 pt-2 border-t border-slate-100 dark:border-slate-800">
+            <h3 class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+              <span>5.2 Hauptsätze über stetige Funktionen auf kompakten Intervallen</span>
+              <span class="px-2 py-0.5 text-[11px] font-semibold rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">W7–W8</span>
+            </h3>
+
+            <div class="math-card relative rounded-xl border-l-4 border-indigo-500 bg-indigo-50/50 dark:bg-indigo-950/25 p-4 text-sm space-y-2" data-id="c5-hauptsaetze" data-weeks="7,8">
+              <div class="text-xs font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-400 pr-8">Sätze 11.1–11.5 • Kap. 11, S. 161–168</div>
+              <p><strong>Zwischenwertsatz (Satz 11.1 &amp; Corollar 11.1a):</strong> Ist $f \colon [a, b] \to \mathbb{R}$ stetig, nimmt $f$ jeden Wert zwischen $f(a)$ und $f(b)$ an (insbesondere Nullstelle bei Vorzeichenwechsel).</p>
+              <p><strong>Maximum &amp; Minimum (Satz 11.2, S. 164):</strong> Jede auf einem kompakten Intervall $[a, b]$ stetige Funktion ist beschränkt und nimmt Maximum und Minimum an.</p>
+              <p><strong>Gleichmäßige Stetigkeit (Satz 11.4, S. 167–168):</strong> Jede auf $[a, b]$ stetige Funktion ist dort gleichmäßig stetig:</p>
+              $$\forall \varepsilon > 0 \;\exists \delta > 0 \;\forall x, x' \in D: \quad |x - x'| < \delta \implies |f(x) - f(x')| < \varepsilon$$
+              <p><strong>Approximation (Satz 11.5, S. 168):</strong> Gleichmäßige Approximation stetiger Funktionen auf $[a, b]$ durch Treppenfunktionen und stückweise lineare Funktionen.</p>
+            </div>
+
+            <div class="math-card relative rounded-xl border-l-4 border-amber-500 bg-amber-50/60 dark:bg-amber-950/25 p-4 text-sm" data-id="c5-falle-kompakt" data-weeks="7,8">
+              <div class="text-xs font-bold uppercase tracking-wider text-amber-800 dark:text-amber-400 mb-1 pr-8">Klausurfalle • Kompaktheit bei Satz 11.2</div>
+              <p>Gilt <strong>nicht</strong> auf offenen oder unbeschränkten Intervallen! Gegenbeispiel: $f(x) = \frac{1}{x}$ auf $\mathopen]0, 1]$ ist stetig, aber unbeschränkt.</p>
+            </div>
+
+            <div class="math-card relative rounded-xl border-l-4 border-emerald-500 bg-emerald-50/50 dark:bg-emerald-950/25 p-4 text-sm" data-id="c5-aufg11-4" data-weeks="8">
+              <div class="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400 mb-1 pr-8">Ergänzende Erläuterung • Aufg. 11.4 (Fortsetzbarkeit)</div>
+              <p>Eine auf $\mathopen]a, b\mathclose[$ stetige Funktion ist genau dann gleichmäßig stetig, wenn sie sich stetig auf das abgeschlossene Intervall $[a, b]$ fortsetzen lässt.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- KAPITEL 6 -->
+      <!-- =================================================================== -->
+      <section id="kap6" class="chapter-section scroll-mt-40 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs overflow-hidden" data-chapter-id="kap6">
+        <button class="chapter-toggle w-full px-5 sm:px-6 py-4 flex items-center justify-between text-left bg-slate-50/70 dark:bg-slate-800/40 hover:bg-slate-100/80 dark:hover:bg-slate-800/70 transition border-b border-slate-200 dark:border-slate-800">
+          <div>
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">6. Elementare Funktionen &amp; Landau-Symbole</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Lehrbuch: Kap. 8 (S. 117–124) &amp; Kap. 12 (S. 173–188) • Wochen 5 &amp; 8</p>
+          </div>
+          <svg class="chapter-chevron w-5 h-5 text-slate-400 transition-transform duration-200 rotate-180 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+        </button>
+
+        <div class="chapter-body p-5 sm:p-6 space-y-6">
+          <div id="kap6-1" class="subsection scroll-mt-40 space-y-3.5">
+            <h3 class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+              <span>6.1 Reelle Exponentialfunktion</span>
+              <span class="px-2 py-0.5 text-[11px] font-semibold rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">W5</span>
+            </h3>
+
+            <div class="math-card relative rounded-xl border-l-4 border-indigo-500 bg-indigo-50/50 dark:bg-indigo-950/25 p-4 text-sm space-y-2" data-id="c6-exp" data-weeks="5">
+              <div class="text-xs font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-400 pr-8">Sätze 8.1, 8.2 &amp; 8.4 • Kap. 8, S. 117–122</div>
+              $$\exp(x) := \sum_{n=0}^{\infty} \frac{x^n}{n!}, \qquad e := \exp(1) \approx 2{,}7182818\dots, \qquad \exp(x+y) = \exp(x)\exp(y)$$
+              <p><strong>Corollar 8.4a:</strong> $\exp(x) > 0$, $\exp(-x) = \frac{1}{\exp(x)}$, $\exp(n) = e^n$ ($n \in \mathbb{Z}$). <strong>Satz 8.2:</strong> $|\exp(x) - 1| \le 2|x|$ für $|x| \le 1$.</p>
+            </div>
+          </div>
+
+          <div id="kap6-2" class="subsection scroll-mt-40 space-y-3.5 pt-2 border-t border-slate-100 dark:border-slate-800">
+            <h3 class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+              <span>6.2 Umkehrfunktion, Logarithmus, allgemeine Potenz &amp; Hyperbelfunktionen</span>
+              <span class="px-2 py-0.5 text-[11px] font-semibold rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">W8</span>
+            </h3>
+
+            <div class="math-card relative rounded-xl border-l-4 border-indigo-500 bg-indigo-50/50 dark:bg-indigo-950/25 p-4 text-sm space-y-2" data-id="c6-log-potenz" data-weeks="8">
+              <div class="text-xs font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-400 pr-8">Sätze 12.1–12.5 • Kap. 12, S. 174–186</div>
+              <p><strong>Satz 12.1 (Umkehrfunktion):</strong> Ist $f \colon I \to \mathbb{R}$ auf einem Intervall stetig und streng monoton, so ist $f^{-1} \colon f(I) \to I$ stetig und streng monoton.</p>
+              <p><strong>Natürlicher Logarithmus (Satz 12.3):</strong> $\log \colon \mathbb{R}_+^\times \to \mathbb{R}$ ist die Umkehrfunktion von $\exp$ mit $\log(xy) = \log x + \log y$, $\log 1 = 0$, $\log e = 1$.</p>
+              <p><strong>Allgemeine Potenz (Sätze 12.4–12.5) &amp; Wachstums-Grenzwerte (12.5, $\alpha > 0$):</strong></p>
+              $$a^x := \exp(x \log a) \;\;(a > 0), \qquad \lim_{x\to\infty}\frac{\log x}{x^\alpha} = 0, \qquad \lim_{x\to\infty}\frac{x^\alpha}{e^x} = 0$$
+              <p><strong>Hyperbel- &amp; Areafunktionen (Aufg. 10.1 &amp; 12.2):</strong></p>
+              $$\sinh x = \frac{e^x - e^{-x}}{2}, \quad \cosh x = \frac{e^x + e^{-x}}{2}, \quad \operatorname{Arsinh} x = \log\left(x + \sqrt{x^2+1}\right), \quad \operatorname{Arcosh} x = \log\left(x + \sqrt{x^2-1}\right) \;(x \ge 1)$$
+            </div>
+          </div>
+
+          <div id="kap6-3" class="subsection scroll-mt-40 space-y-3.5 pt-2 border-t border-slate-100 dark:border-slate-800">
+            <h3 class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+              <span>6.3 Landau-Symbole</span>
+              <span class="px-2 py-0.5 text-[11px] font-semibold rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">W8</span>
+            </h3>
+
+            <div class="math-card relative rounded-xl border-l-4 border-blue-500 bg-blue-50/50 dark:bg-blue-950/25 p-4 text-sm space-y-1.5" data-id="c6-landau" data-weeks="8">
+              <div class="text-xs font-bold uppercase tracking-wider text-blue-700 dark:text-blue-400 pr-8">Definition &amp; Beispiele • Landau-Symbole (Kap. 12, Ende)</div>
+              <p>Für $x \to x_0$ (bzw. $x \to \infty$):</p>
+              <ul class="list-disc list-inside space-y-1">
+                <li>$f(x) = O(g(x))$ („Groß-O“): $\exists C > 0$ mit $|f(x)| \le C |g(x)|$ in einer Umgebung von $x_0$.</li>
+                <li>$f(x) = o(g(x))$ („Klein-o“): $\lim_{x \to x_0} \frac{f(x)}{g(x)} = 0$ (für $g(x) \neq 0$).</li>
+              </ul>
+              <p class="text-xs text-slate-600 dark:text-slate-400 pt-1">Beispiele ($x \to 0$): $e^x = 1 + x + O(x^2)$, $\;\log(1+x) = x + o(x)$.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- KAPITEL 7 -->
+      <!-- =================================================================== -->
+      <section id="kap7" class="chapter-section scroll-mt-40 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs overflow-hidden" data-chapter-id="kap7">
+        <button class="chapter-toggle w-full px-5 sm:px-6 py-4 flex items-center justify-between text-left bg-slate-50/70 dark:bg-slate-800/40 hover:bg-slate-100/80 dark:hover:bg-slate-800/70 transition border-b border-slate-200 dark:border-slate-800">
+          <div>
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">7. Komplexe Zahlen, komplexe Exponentialfunktion &amp; Trigonometrie</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Lehrbuch: Kap. 13–14, S. 189–226 • Woche 9</p>
+          </div>
+          <svg class="chapter-chevron w-5 h-5 text-slate-400 transition-transform duration-200 rotate-180 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+        </button>
+
+        <div class="chapter-body p-5 sm:p-6 space-y-6">
+          <div id="kap7-1" class="subsection scroll-mt-40 space-y-3.5">
+            <h3 class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+              <span>7.1 Komplexe Zahlen &amp; komplexe Exponentialfunktion</span>
+              <span class="px-2 py-0.5 text-[11px] font-semibold rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">W9</span>
+            </h3>
+
+            <div class="math-card relative rounded-xl border-l-4 border-indigo-500 bg-indigo-50/50 dark:bg-indigo-950/25 p-4 text-sm space-y-2" data-id="c7-komplex" data-weeks="9">
+              <div class="text-xs font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-400 pr-8">Kap. 13 • Sätze 13.6, 13.8 &amp; 13.9 (S. 189–199)</div>
+              <p>Für $z = x + iy \in \mathbb{C}$ ($x, y \in \mathbb{R}$, $i^2 = -1$): $\bar{z} = x - iy$, $\;|z| = \sqrt{x^2 + y^2} = \sqrt{z\bar{z}}$.</p>
+              <p>$\exp(z) = \sum_{n=0}^{\infty} \frac{z^n}{n!}$ ist auf ganz $\mathbb{C}$ stetig (Satz 13.9), erfüllt $\exp(z+w)=\exp(z)\exp(w)$, $\overline{\exp(z)} = \exp(\bar{z})$ (Satz 13.8) und $|\exp(z)-(1+z)| \le |z|^2$ für $|z| \le \frac{3}{2}$ (Satz 13.6).</p>
+            </div>
+          </div>
+
+          <div id="kap7-2" class="subsection scroll-mt-40 space-y-3.5 pt-2 border-t border-slate-100 dark:border-slate-800">
+            <h3 class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+              <span>7.2 Trigonometrische Funktionen &amp; $\pi$</span>
+              <span class="px-2 py-0.5 text-[11px] font-semibold rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">W9</span>
+            </h3>
+
+            <div class="math-card relative rounded-xl border-l-4 border-blue-500 bg-blue-50/50 dark:bg-blue-950/25 p-4 text-sm" data-id="c7-euler" data-weeks="9">
+              <div class="text-xs font-bold uppercase tracking-wider text-blue-700 dark:text-blue-400 mb-1 pr-8">Analytische Definition • Eulersche Formel (Kap. 14, S. 203)</div>
+              $$\cos x := \operatorname{Re}(e^{ix}), \qquad \sin x := \operatorname{Im}(e^{ix}) \qquad \Longleftrightarrow \qquad e^{ix} = \cos x + i\sin x$$
+            </div>
+
+            <div class="math-card relative rounded-xl border-l-4 border-indigo-500 bg-indigo-50/50 dark:bg-indigo-950/25 p-4 text-sm space-y-2" data-id="c7-trig-saetze" data-weeks="9">
+              <div class="text-xs font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-400 pr-8">Sätze 14.1–14.5 • Identitäten, Additionstheoreme &amp; $\pi$ (S. 203–212)</div>
+              $$\cos x = \frac{e^{ix}+e^{-ix}}{2}, \qquad \sin x = \frac{e^{ix}-e^{-ix}}{2i}, \qquad \cos^2 x + \sin^2 x = 1$$
+              $$\cos(x+y) = \cos x \cos y - \sin x \sin y, \qquad \sin(x+y) = \sin x \cos y + \cos x \sin y$$
+              $$\cos(2x) = 2\cos^2 x - 1, \qquad \sin(2x) = 2\sin x \cos x$$
+              $$\cos x = \sum_{k=0}^{\infty} (-1)^k \frac{x^{2k}}{(2k)!}, \qquad \sin x = \sum_{k=0}^{\infty} (-1)^k \frac{x^{2k+1}}{(2k+1)!}, \qquad \lim_{\substack{x\to 0 \\ x\neq 0}} \frac{\sin x}{x} = 1$$
+              <p><strong>Definition von $\pi$:</strong> $\frac{\pi}{2}$ ist die eindeutige Nullstelle von $\cos$ im Intervall $[0, 2]$. Standardwerte: $\sin\frac{\pi}{6} = \cos\frac{\pi}{3} = \frac{1}{2}$, $\sin\frac{\pi}{4} = \cos\frac{\pi}{4} = \frac{\sqrt{2}}{2}$, $\sin\frac{\pi}{3} = \cos\frac{\pi}{6} = \frac{\sqrt{3}}{2}$.</p>
+            </div>
+          </div>
+
+          <div id="kap7-3" class="subsection scroll-mt-40 space-y-3.5 pt-2 border-t border-slate-100 dark:border-slate-800">
+            <h3 class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+              <span>7.3 Tangens, Arcus-Funktionen &amp; Polardarstellung</span>
+              <span class="px-2 py-0.5 text-[11px] font-semibold rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">W9</span>
+            </h3>
+
+            <div class="math-card relative rounded-xl border-l-4 border-indigo-500 bg-indigo-50/50 dark:bg-indigo-950/25 p-4 text-sm space-y-2" data-id="c7-arcus-polar" data-weeks="9">
+              <div class="text-xs font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-400 pr-8">Sätze 14.9 &amp; 14.10 • Tangens, Hauptzweige &amp; Polarform (S. 214–219)</div>
+              <p><strong>Tangens:</strong> $\tan x := \frac{\sin x}{\cos x}$ ($x \notin \frac{\pi}{2} + \mathbb{Z}\pi$), $\;\tan(x+y) = \frac{\tan x + \tan y}{1 - \tan x \tan y}$.</p>
+              $$\arccos \colon [-1, 1] \to [0, \pi], \qquad \arcsin \colon [-1, 1] \to \left[-\frac{\pi}{2}, \frac{\pi}{2}\right], \qquad \arctan \colon \mathbb{R} \to \mathopen]-\frac{\pi}{2}, \frac{\pi}{2}\mathclose[$$
+              <p><strong>Polardarstellung (Satz 14.10):</strong> Jedes $z \in \mathbb{C}^\times$ lässt sich als <span class="study-formula">$z = r e^{i\varphi}$</span> mit $r = |z| > 0$ und $\varphi \in \mathbb{R}$ (eindeutig mod $2\pi$) schreiben.</p>
+            </div>
+
+            <div class="math-card relative rounded-xl border-l-4 border-amber-500 bg-amber-50/60 dark:bg-amber-950/25 p-4 text-sm" data-id="c7-falle-arcus" data-weeks="9">
+              <div class="text-xs font-bold uppercase tracking-wider text-amber-800 dark:text-amber-400 mb-1 pr-8">Klausurfalle • Bildbereiche der Arcus-Funktionen</div>
+              <p>$\arcsin(\sin x) = x$ gilt <strong>nur</strong> für $x \in \left[-\frac{\pi}{2}, \frac{\pi}{2}\right]$! Analog gilt $\arccos(\cos x) = x$ nur für $x \in [0, \pi]$.</p>
+            </div>
+
+            <div class="math-card relative rounded-xl border-l-4 border-cyan-500 bg-cyan-50/60 dark:bg-cyan-950/25 p-4 text-sm" data-id="c7-physik" data-weeks="9">
+              <div class="text-xs font-bold uppercase tracking-wider text-cyan-800 dark:text-cyan-400 mb-1 pr-8">Physik-Bezug • Komplexe Schwingungen &amp; Wellen</div>
+              <p>Harmonische Schwingungen werden als $\operatorname{Re}\!\left(A e^{i\varphi_0} e^{i\omega t}\right)$ geschrieben, sodass Phasenverschiebungen und Überlagerungen rein algebraisch im Exponenten erfolgen.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- KAPITEL 8 -->
+      <!-- =================================================================== -->
+      <section id="kap8" class="chapter-section scroll-mt-40 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs overflow-hidden" data-chapter-id="kap8">
+        <button class="chapter-toggle w-full px-5 sm:px-6 py-4 flex items-center justify-between text-left bg-slate-50/70 dark:bg-slate-800/40 hover:bg-slate-100/80 dark:hover:bg-slate-800/70 transition border-b border-slate-200 dark:border-slate-800">
+          <div>
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">8. Differentialrechnung: Differenzierbarkeit &amp; Ableitungsregeln</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Lehrbuch: Kap. 15, S. 227–245 • Woche 10</p>
+          </div>
+          <svg class="chapter-chevron w-5 h-5 text-slate-400 transition-transform duration-200 rotate-180 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+        </button>
+
+        <div class="chapter-body p-5 sm:p-6 space-y-6">
+          <div id="kap8-1" class="subsection scroll-mt-40 space-y-3.5">
+            <h3 class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+              <span>8.1 Definition, Einseitige Ableitung &amp; Lineare Approximierbarkeit</span>
+              <span class="px-2 py-0.5 text-[11px] font-semibold rounded-full bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-300">W10</span>
+            </h3>
+
+            <div class="math-card relative rounded-xl border-l-4 border-blue-500 bg-blue-50/50 dark:bg-blue-950/25 p-4 text-sm space-y-2" data-id="c8-diff-def" data-weeks="10">
+              <div class="text-xs font-bold uppercase tracking-wider text-blue-700 dark:text-blue-400 pr-8">Definition • Differenzierbarkeit (Kap. 15, S. 227–228, 232)</div>
+              <p>Sei $V \subset \mathbb{R}$, $f \colon V \to \mathbb{R}$ und $x \in V$ Häufungspunkt von $V$. $f$ heißt in $x$ differenzierbar, falls existiert:</p>
+              $$f'(x) := \frac{df(x)}{dx} := \lim_{\substack{\xi \to x \\ \xi \neq x}} \frac{f(\xi) - f(x)}{\xi - x} = \lim_{h \to 0} \frac{f(x+h) - f(x)}{h}$$
+              <p><strong>Einseitige Ableitungen:</strong> $f'_+(x)$ und $f'_-(x)$. In einem inneren Punkt ist $f$ genau dann differenzierbar, wenn beide existieren und gleich sind.</p>
+            </div>
+
+            <div class="math-card relative rounded-xl border-l-4 border-indigo-500 bg-indigo-50/50 dark:bg-indigo-950/25 p-4 text-sm space-y-2" data-id="c8-lin-approx" data-weeks="10">
+              <div class="text-xs font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-400 pr-8">Satz 15.1 &amp; Corollar 15.1a • Lineare Approximierbarkeit (S. 228–229)</div>
+              <p>$f$ ist genau dann in $a$ differenzierbar, wenn es $c \in \mathbb{R}$ und $\varphi \colon V \to \mathbb{R}$ gibt mit</p>
+              $$f(x) = f(a) + c(x - a) + \varphi(x), \qquad \varphi(x) = o(|x - a|) \;\;(x \to a)$$
+              <p>Dann gilt $c = f'(a)$. <strong>Corollar 15.1a:</strong> Differenzierbarkeit $\implies$ Stetigkeit. <em>(Umkehrung falsch: $f(x) = |x|$ in $x = 0$.)</em></p>
+            </div>
+          </div>
+
+          <div id="kap8-2" class="subsection scroll-mt-40 space-y-3.5 pt-2 border-t border-slate-100 dark:border-slate-800">
+            <h3 class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+              <span>8.2 Ableitungsregeln</span>
+              <span class="px-2 py-0.5 text-[11px] font-semibold rounded-full bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-300">W10</span>
+            </h3>
+
+            <div class="math-card relative rounded-xl border-l-4 border-indigo-500 bg-indigo-50/50 dark:bg-indigo-950/25 p-4 text-sm space-y-2" data-id="c8-regeln" data-weeks="10">
+              <div class="text-xs font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-400 pr-8">Sätze 15.2–15.4 • Kap. 15, S. 235–239</div>
+              <p><strong>Linearität &amp; Produktregel:</strong> $(\lambda f + \mu g)' = \lambda f' + \mu g'$, $\quad (fg)' = f'g + fg'$.</p>
+              $$\left(\frac{f}{g}\right)'(x) = \frac{f'(x)g(x) - f(x)g'(x)}{(g(x))^2} \;\;(g(x)\neq 0), \qquad (g \circ f)'(x) = g'(f(x)) \cdot f'(x)$$
+              <p><strong>Umkehrregel (Satz 15.3, S. 237):</strong> Für $y = f(x)$ mit $f'(x) \neq 0$ gilt:</p>
+              $$(f^{-1})'(y) = \frac{1}{f'(x)} = \frac{1}{f'(f^{-1}(y))}$$
+            </div>
+          </div>
+
+          <div id="kap8-3" class="subsection scroll-mt-40 space-y-3.5 pt-2 border-t border-slate-100 dark:border-slate-800">
+            <h3 class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+              <span>8.3 Ableitungstabelle elementarer Funktionen</span>
+              <span class="px-2 py-0.5 text-[11px] font-semibold rounded-full bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-300">W10</span>
+            </h3>
+
+            <div class="math-card relative rounded-xl border border-slate-200 dark:border-slate-700 overflow-hidden" data-id="c8-tabelle" data-weeks="10">
+              <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-800 text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-200 pr-10">Ableitungen elementarer Funktionen (Kap. 15)</div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-sm text-left border-collapse">
+                  <thead class="bg-slate-50 dark:bg-slate-800/60 text-xs uppercase text-slate-600 dark:text-slate-300 border-b border-slate-200 dark:border-slate-700">
+                    <tr>
+                      <th class="p-3 font-semibold">Funktion $f(x)$</th>
+                      <th class="p-3 font-semibold">Definitionsbereich</th>
+                      <th class="p-3 font-semibold">Ableitung $f'(x)$</th>
+                      <th class="p-3 font-semibold">Quelle</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+                    <tr><td class="p-3">$x^n$ ($n \in \mathbb{Z}$)</td><td class="p-3">$\mathbb{R}$ ($n<0$: $\mathbb{R}^\times$)</td><td class="p-3 formula-col"><span>$n \cdot x^{n-1}$</span></td><td class="p-3 text-xs text-slate-500">(15.9)–(15.10)</td></tr>
+                    <tr><td class="p-3">$x^\alpha$ ($\alpha \in \mathbb{R}$)</td><td class="p-3">$\mathbb{R}_+^\times$</td><td class="p-3 formula-col"><span>$\alpha \cdot x^{\alpha-1}$</span></td><td class="p-3 text-xs text-slate-500">(15.16)</td></tr>
+                    <tr><td class="p-3">$e^x$ bzw. $e^{\lambda x}$ ($\lambda \in \mathbb{C}$)</td><td class="p-3">$\mathbb{R}$</td><td class="p-3 formula-col"><span>$e^x$ bzw. $\lambda e^{\lambda x}$</span></td><td class="p-3 text-xs text-slate-500">(15.7), S. 231</td></tr>
+                    <tr><td class="p-3">$a^x$ ($a > 0$)</td><td class="p-3">$\mathbb{R}$</td><td class="p-3 formula-col"><span>$a^x \log a$</span></td><td class="p-3 text-xs text-slate-500">(15.17), S. 241</td></tr>
+                    <tr><td class="p-3">$\log x$</td><td class="p-3">$\mathbb{R}_+^\times$</td><td class="p-3 formula-col"><span>$\frac{1}{x}$</span></td><td class="p-3 text-xs text-slate-500">(15.12), Satz 15.3</td></tr>
+                    <tr><td class="p-3">$\sin x$</td><td class="p-3">$\mathbb{R}$</td><td class="p-3 formula-col"><span>$\cos x$</span></td><td class="p-3 text-xs text-slate-500">(15.6)</td></tr>
+                    <tr><td class="p-3">$\cos x$</td><td class="p-3">$\mathbb{R}$</td><td class="p-3 formula-col"><span>$-\sin x$</span></td><td class="p-3 text-xs text-slate-500">(15.6), (15.15)</td></tr>
+                    <tr><td class="p-3">$\tan x$</td><td class="p-3">$\mathbb{R} \setminus (\frac{\pi}{2}+\mathbb{Z}\pi)$</td><td class="p-3 formula-col"><span>$\frac{1}{\cos^2 x} = 1 + \tan^2 x$</span></td><td class="p-3 text-xs text-slate-500">(15.11), S. 237</td></tr>
+                    <tr><td class="p-3">$\arcsin x$</td><td class="p-3">$\mathopen]-1, 1\mathclose[$</td><td class="p-3 formula-col"><span>$\frac{1}{\sqrt{1-x^2}}$</span></td><td class="p-3 text-xs text-slate-500">(15.13), S. 238</td></tr>
+                    <tr><td class="p-3">$\arccos x$</td><td class="p-3">$\mathopen]-1, 1\mathclose[$</td><td class="p-3 formula-col"><span>$-\frac{1}{\sqrt{1-x^2}}$</span></td><td class="p-3 text-xs text-slate-500">via $\frac{\pi}{2}-\arcsin x$</td></tr>
+                    <tr><td class="p-3">$\arctan x$</td><td class="p-3">$\mathbb{R}$</td><td class="p-3 formula-col"><span>$\frac{1}{1+x^2}$</span></td><td class="p-3 text-xs text-slate-500">(15.14), S. 239</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="math-card relative rounded-xl border-l-4 border-indigo-500 bg-indigo-50/50 dark:bg-indigo-950/25 p-4 text-sm" data-id="c8-grenzwerte" data-weeks="10">
+              <div class="text-xs font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-400 mb-1 pr-8">Grenzwerte aus der Ableitung • Kap. 15 (S. 238, 241)</div>
+              $$e = \lim_{n\to\infty}\left(1 + \frac{1}{n}\right)^n, \qquad \log a = \lim_{n\to\infty} n\left(\sqrt[n]{a} - 1\right) \quad (a > 0)$$
+            </div>
+
+            <div class="math-card relative rounded-xl border-l-4 border-emerald-500 bg-emerald-50/50 dark:bg-emerald-950/25 p-4 text-sm" data-id="c8-bsp-xx" data-weeks="10">
+              <div class="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400 mb-1 pr-8">Ergänzende Erläuterung • Beispiel: $f(x) = x^x$ ($x > 0$)</div>
+              <p>Umschreiben als $f(x) = \exp(x \log x)$, dann Ketten- und Produktregel:</p>
+              $$f'(x) = \exp(x \log x) \cdot \left(1 \cdot \log x + x \cdot \frac{1}{x}\right) = x^x (\log x + 1)$$
+            </div>
+
+            <div class="math-card relative rounded-xl border-l-4 border-amber-500 bg-amber-50/60 dark:bg-amber-950/25 p-4 text-sm" data-id="c8-falle-xx" data-weeks="10">
+              <div class="text-xs font-bold uppercase tracking-wider text-amber-800 dark:text-amber-400 mb-1 pr-8">Klausurfalle • $x^x$ ableiten</div>
+              <p>$x^x$ darf weder wie $x^\alpha$ (Potenzregel) noch wie $a^x$ (Exponentialregel) abgeleitet werden, da sowohl Basis als auch Exponent von $x$ abhängen!</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="no-print pt-4 pb-10 text-center text-xs text-slate-400 dark:text-slate-500">
+        Formelsammlung Analysis 1 • B.Sc. Physik, Universität zu Köln • Stand: Woche 10 (Kap. 1–15)
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // =====================================================================
+      // 0. Hilfsfunktionen: Normalisierung (Umlaute, Akzente, Groß/Klein)
+      // =====================================================================
+      const normalizeStr = (str) =>
+        (str || '')
+          .toLowerCase()
+          .replace(/ä/g, 'a')
+          .replace(/ö/g, 'o')
+          .replace(/ü/g, 'u')
+          .replace(/ß/g, 'ss')
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '');
+
+      // =====================================================================
+      // 1. Rohen Text inkl. LaTeX-Befehlen VOR KaTeX-Rendering sichern
+      // =====================================================================
+      const allCards = Array.from(document.querySelectorAll('.math-card'));
+      allCards.forEach((card) => {
+        card.setAttribute('data-search-raw', normalizeStr(card.textContent));
+      });
+
+      // =====================================================================
+      // 2. Favoriten-Sterne in jede Box einfügen & localStorage laden
+      // =====================================================================
+      const STORAGE_KEYS = {
+        theme: 'ana1_theme',
+        favs: 'ana1_favs',
+        collapsed: 'ana1_collapsed',
+        study: 'ana1_study',
+      };
+
+      const loadJSON = (key, fallback) => {
+        try {
+          const val = localStorage.getItem(key);
+          return val ? JSON.parse(val) : fallback;
+        } catch {
+          return fallback;
+        }
+      };
+
+      let favorites = new Set(loadJSON(STORAGE_KEYS.favs, []));
+      let collapsedChapters = new Set(loadJSON(STORAGE_KEYS.collapsed, []));
+      let studyMode = localStorage.getItem(STORAGE_KEYS.study) === '1';
+
+      const favCountEl = document.getElementById('favCount');
+      const updateFavCount = () => {
+        favCountEl.textContent = favorites.size;
+      };
+
+      allCards.forEach((card) => {
+        const id = card.getAttribute('data-id');
+        if (!id) return;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className =
+          'fav-btn absolute top-2.5 right-2.5 w-7 h-7 rounded-lg flex items-center justify-center text-base transition hover:bg-slate-200/70 dark:hover:bg-slate-700/70';
+        btn.setAttribute('aria-label', 'Als Favorit merken');
+        btn.title = 'Als Favorit merken';
+
+        const renderStar = () => {
+          const isFav = favorites.has(id);
+          btn.textContent = isFav ? '★' : '☆';
+          btn.classList.toggle('text-amber-500', isFav);
+          btn.classList.toggle('text-slate-400', !isFav);
+        };
+        renderStar();
+
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (favorites.has(id)) favorites.delete(id);
+          else favorites.add(id);
+          localStorage.setItem(STORAGE_KEYS.favs, JSON.stringify([...favorites]));
+          renderStar();
+          updateFavCount();
+          if (activeFilter === 'fav') applyFilters();
+        });
+
+        card.appendChild(btn);
+      });
+      updateFavCount();
+
+      // =====================================================================
+      // 3. KaTeX zuverlässig rendern + Lernmodus-Klicks anbinden
+      // =====================================================================
+      const bindStudyClicks = () => {
+        const targets = document.querySelectorAll('.katex-display, .study-formula, td.formula-col');
+        targets.forEach((el) => {
+          if (el.dataset.studyBound) return;
+          el.dataset.studyBound = '1';
+          el.addEventListener('click', (e) => {
+            if (!document.body.classList.contains('study-mode')) return;
+            e.stopPropagation();
+            el.classList.toggle('revealed');
+            updateRevealAllBtn();
+          });
+        });
+      };
+
+      const initKaTeX = () => {
+        if (typeof renderMathInElement === 'function') {
+          try {
+            renderMathInElement(document.body, {
+              delimiters: [
+                { left: '$$', right: '$$', display: true },
+                { left: '$', right: '$', display: false },
+                { left: '\\[', right: '\\]', display: true },
+                { left: '\\(', right: '\\)', display: false },
+              ],
+              throwOnError: false,
+            });
+            bindStudyClicks();
+          } catch (err) {
+            console.error('KaTeX-Fehler:', err);
+          }
+        } else {
+          setTimeout(initKaTeX, 100);
+        }
+      };
+      initKaTeX();
+
+      // =====================================================================
+      // 4. Dark Mode (mit localStorage)
+      // =====================================================================
+      const htmlEl = document.documentElement;
+      const savedTheme = localStorage.getItem(STORAGE_KEYS.theme);
+      if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        htmlEl.classList.add('dark');
+      }
+      document.getElementById('themeToggleBtn').addEventListener('click', () => {
+        htmlEl.classList.toggle('dark');
+        localStorage.setItem(STORAGE_KEYS.theme, htmlEl.classList.contains('dark') ? 'dark' : 'light');
+      });
+
+      // =====================================================================
+      // 5. Lernmodus („Formeln verdecken“ + „Alle aufdecken“)
+      // =====================================================================
+      const studyModeBtn = document.getElementById('studyModeBtn');
+      const revealAllBtn = document.getElementById('revealAllBtn');
+
+      const getStudyTargets = () => Array.from(document.querySelectorAll('.katex-display, .study-formula, td.formula-col'));
+
+      const updateRevealAllBtn = () => {
+        const targets = getStudyTargets();
+        const allRevealed = targets.length > 0 && targets.every((t) => t.classList.contains('revealed'));
+        revealAllBtn.textContent = allRevealed ? 'Alle verdecken' : 'Alle aufdecken';
+      };
+
+      const applyStudyModeUI = () => {
+        document.body.classList.toggle('study-mode', studyMode);
+        studyModeBtn.classList.toggle('bg-indigo-600', studyMode);
+        studyModeBtn.classList.toggle('text-white', studyMode);
+        studyModeBtn.classList.toggle('border-indigo-600', studyMode);
+        revealAllBtn.classList.toggle('hidden', !studyMode);
+        if (!studyMode) {
+          getStudyTargets().forEach((t) => t.classList.remove('revealed'));
+        }
+        updateRevealAllBtn();
+      };
+
+      studyModeBtn.addEventListener('click', () => {
+        studyMode = !studyMode;
+        localStorage.setItem(STORAGE_KEYS.study, studyMode ? '1' : '0');
+        applyStudyModeUI();
+      });
+
+      revealAllBtn.addEventListener('click', () => {
+        const targets = getStudyTargets();
+        const allRevealed = targets.every((t) => t.classList.contains('revealed'));
+        targets.forEach((t) => t.classList.toggle('revealed', !allRevealed));
+        updateRevealAllBtn();
+      });
+      applyStudyModeUI();
+
+      // =====================================================================
+      // 6. Kapitel auf-/zuklappen (mit localStorage)
+      // =====================================================================
+      const chapters = Array.from(document.querySelectorAll('.chapter-section'));
+      const setChapterOpen = (section, isOpen, save = true) => {
+        const id = section.getAttribute('data-chapter-id');
+        const body = section.querySelector('.chapter-body');
+        const chevron = section.querySelector('.chapter-chevron');
+        body.classList.toggle('hidden', !isOpen);
+        chevron.classList.toggle('rotate-180', isOpen);
+        if (save && id) {
+          if (isOpen) collapsedChapters.delete(id);
+          else collapsedChapters.add(id);
+          localStorage.setItem(STORAGE_KEYS.collapsed, JSON.stringify([...collapsedChapters]));
+        }
+      };
+
+      chapters.forEach((sec) => {
+        const id = sec.getAttribute('data-chapter-id');
+        if (collapsedChapters.has(id)) setChapterOpen(sec, false, false);
+        sec.querySelector('.chapter-toggle').addEventListener('click', () => {
+          const isCurrentlyHidden = sec.querySelector('.chapter-body').classList.contains('hidden');
+          setChapterOpen(sec, isCurrentlyHidden, true);
+        });
+      });
+
+      document.getElementById('expandAllBtn').addEventListener('click', () => {
+        chapters.forEach((sec) => setChapterOpen(sec, true, true));
+      });
+      document.getElementById('collapseAllBtn').addEventListener('click', () => {
+        chapters.forEach((sec) => setChapterOpen(sec, false, true));
+      });
+
+      // =====================================================================
+      // 7. Mobile Seitenleiste
+      // =====================================================================
+      const sidebar = document.getElementById('sidebar');
+      const backdrop = document.getElementById('mobileBackdrop');
+      const openSidebar = () => {
+        sidebar.classList.remove('-translate-x-full');
+        backdrop.classList.remove('hidden');
+      };
+      const closeSidebar = () => {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+      };
+      document.getElementById('openSidebarBtn').addEventListener('click', openSidebar);
+      document.getElementById('closeSidebarBtn').addEventListener('click', closeSidebar);
+      backdrop.addEventListener('click', closeSidebar);
+      document.querySelectorAll('#tocNav a').forEach((link) => {
+        link.addEventListener('click', () => {
+          if (window.innerWidth < 1024) closeSidebar();
+        });
+      });
+
+      // =====================================================================
+      // 8. Live-Suche (Normalisierung, Highlight ohne KaTeX-Zerstörung, /)
+      // =====================================================================
+      const searchInput = document.getElementById('searchInput');
+      const searchStats = document.getElementById('searchStats');
+      const emptyNotice = document.getElementById('emptyNotice');
+      const emptyNoticeText = document.getElementById('emptyNoticeText');
+      const filterButtons = document.querySelectorAll('.filter-btn');
+      let activeFilter = 'all';
+
+      // Alle <mark class="search-hl"> sauber entfernen
+      const clearHighlights = () => {
+        document.querySelectorAll('mark.search-hl').forEach((mark) => {
+          const parent = mark.parentNode;
+          if (!parent) return;
+          parent.replaceChild(document.createTextNode(mark.textContent), mark);
+          parent.normalize();
+        });
+      };
+
+      // Treffer im sichtbaren Fließtext markieren (KaTeX & Buttons strikt aussparen)
+      const highlightInElement = (root, normQuery) => {
+        if (!normQuery) return 0;
+        let hits = 0;
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+          acceptNode(node) {
+            if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+            const p = node.parentElement;
+            if (!p) return NodeFilter.FILTER_REJECT;
+            if (p.closest('.katex, .katex-display, button, script, style, svg, mark')) {
+              return NodeFilter.FILTER_REJECT;
+            }
+            return NodeFilter.FILTER_ACCEPT;
+          },
+        });
+
+        const nodes = [];
+        while (walker.nextNode()) nodes.push(walker.currentNode);
+
+        nodes.forEach((textNode) => {
+          const orig = textNode.nodeValue;
+          const norm = normalizeStr(orig);
+          // Einfache Index-Suche (bei ß->ss Längenunterschied sicher behandeln)
+          if (!norm.includes(normQuery)) return;
+
+          // Zeichenweise Mapping von normalisiertem Index -> Originalindex
+          const map = [];
+          for (let i = 0; i < orig.length; i++) {
+            const piece = normalizeStr(orig[i]);
+            for (let k = 0; k < piece.length; k++) map.push(i);
+          }
+          map.push(orig.length);
+
+          const frag = document.createDocumentFragment();
+          let pos = 0;
+          let idx = norm.indexOf(normQuery, pos);
+          while (idx !== -1) {
+            const origStart = map[idx];
+            const origEnd = map[idx + normQuery.length];
+            if (origStart > map[pos]) {
+              frag.appendChild(document.createTextNode(orig.slice(map[pos], origStart)));
+            }
+            const mark = document.createElement('mark');
+            mark.className = 'search-hl';
+            mark.textContent = orig.slice(origStart, origEnd);
+            frag.appendChild(mark);
+            hits++;
+            pos = idx + normQuery.length;
+            idx = norm.indexOf(normQuery, pos);
+          }
+          if (map[pos] < orig.length) {
+            frag.appendChild(document.createTextNode(orig.slice(map[pos])));
+          }
+          textNode.parentNode.replaceChild(frag, textNode);
+        });
+        return hits;
+      };
+
+      const applyFilters = () => {
+        clearHighlights();
+        const rawQuery = searchInput.value.trim();
+        const normQuery = normalizeStr(rawQuery);
+        const altQuery = normQuery.replace(/ae/g, 'a').replace(/oe/g, 'o').replace(/ue/g, 'u');
+
+        let visibleCards = 0;
+        let textHits = 0;
+
+        chapters.forEach((chapter) => {
+          let chapterHasVisible = false;
+          chapter.querySelectorAll('.subsection').forEach((sub) => {
+            let subHasVisible = false;
+            sub.querySelectorAll('.math-card').forEach((card) => {
+              const id = card.getAttribute('data-id');
+              const weeks = (card.getAttribute('data-weeks') || '').split(',').map((w) => w.trim());
+              const rawSearch = card.getAttribute('data-search-raw') || '';
+
+              const matchesFilter =
+                activeFilter === 'all' ||
+                (activeFilter === 'fav' ? favorites.has(id) : weeks.includes(activeFilter));
+
+              const matchesSearch =
+                !normQuery || rawSearch.includes(normQuery) || (altQuery !== normQuery && rawSearch.includes(altQuery));
+
+              if (matchesFilter && matchesSearch) {
+                card.classList.remove('hidden');
+                visibleCards++;
+                subHasVisible = true;
+                chapterHasVisible = true;
+                if (normQuery) {
+                  textHits += highlightInElement(card, normQuery);
+                }
+              } else {
+                card.classList.add('hidden');
+              }
+            });
+            sub.classList.toggle('hidden', !subHasVisible);
+          });
+
+          chapter.classList.toggle('hidden', !chapterHasVisible);
+          if (chapterHasVisible && (normQuery || activeFilter !== 'all')) {
+            setChapterOpen(chapter, true, false);
+          }
+        });
+
+        // Statistik & Leere-Meldung
+        if (normQuery) {
+          searchStats.textContent = `${visibleCards} Box${visibleCards === 1 ? '' : 'en'} • ${textHits} Texttreffer`;
+        } else if (activeFilter !== 'all') {
+          searchStats.textContent = `${visibleCards} Box${visibleCards === 1 ? '' : 'en'}`;
+        } else {
+          searchStats.textContent = '';
+        }
+
+        if (visibleCards === 0) {
+          emptyNoticeText.textContent =
+            activeFilter === 'fav' && !normQuery
+              ? 'Noch keine Favoriten gespeichert. Tippe auf das ☆-Symbol oben rechts in einer Box.'
+              : 'Keine passenden Einträge für deine Auswahl/Suche gefunden.';
+          emptyNotice.classList.remove('hidden');
+        } else {
+          emptyNotice.classList.add('hidden');
+        }
+      };
+
+      searchInput.addEventListener('input', applyFilters);
+
+      // Tastenkürzel "/" zum Fokussieren, "Escape" zum Leeren
+      document.addEventListener('keydown', (e) => {
+        const tag = (document.activeElement && document.activeElement.tagName) || '';
+        if (e.key === '/' && tag !== 'INPUT' && tag !== 'TEXTAREA') {
+          e.preventDefault();
+          searchInput.focus();
+          searchInput.select();
+        } else if (e.key === 'Escape' && document.activeElement === searchInput) {
+          searchInput.value = '';
+          searchInput.blur();
+          applyFilters();
+        }
+      });
+
+      // Filter-Buttons
+      filterButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeFilter = btn.getAttribute('data-filter');
+          filterButtons.forEach((b) => {
+            const isFavBtn = b.getAttribute('data-filter') === 'fav';
+            b.classList.remove('bg-blue-600', 'text-white', 'font-semibold', 'ring-2', 'ring-amber-400');
+            if (isFavBtn) {
+              b.classList.add('bg-amber-100', 'dark:bg-amber-900/40', 'text-amber-800', 'dark:text-amber-300', 'font-semibold');
+            } else {
+              b.classList.add('bg-slate-100', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-300', 'font-medium');
+            }
+          });
+          if (activeFilter === 'fav') {
+            btn.classList.add('ring-2', 'ring-amber-400');
+          } else {
+            btn.classList.remove('bg-slate-100', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-300', 'font-medium');
+            btn.classList.add('bg-blue-600', 'text-white', 'font-semibold');
+          }
+          applyFilters();
+        });
+      });
+
+      // =====================================================================
+      // 9. PDF-Druck & Aktive TOC-Markierung
+      // =====================================================================
+      document.getElementById('printBtn').addEventListener('click', () => window.print());
+
+      const tocLinks = document.querySelectorAll('#tocNav .toc-link');
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const id = entry.target.getAttribute('id');
+              tocLinks.forEach((link) => {
+                link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
+              });
+            }
+          });
+        },
+        { rootMargin: '-18% 0px -70% 0px', threshold: 0 }
+      );
+      document.querySelectorAll('section[id], div.subsection[id]').forEach((el) => observer.observe(el));
+    });
+  </script>
+</body>
+</html>
